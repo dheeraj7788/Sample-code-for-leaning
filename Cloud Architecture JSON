@@ -1,0 +1,23 @@
+{
+  "project": "secure-storage-prod",
+  "region": "ap-south-1",
+  "resources": {
+    "s3_bucket": {
+      "name": "secure-prod-bucket",
+      "versioning": true,
+      "encryption": "SSE-KMS",
+      "block_public_access": true
+    },
+    "kms_key": {
+      "description": "KMS key for S3 encryption",
+      "key_rotation": true
+    },
+    "iam_role": {
+      "name": "s3-access-role",
+      "permissions": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ]
+    }
+  }
+}
